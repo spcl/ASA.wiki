@@ -6,7 +6,7 @@ This contains information useful to developers that want to work on or expand th
 
 ## Topics
 
-- How to add a canonical expansion (or canonical node) 
+- Canonical expansions, node and SDFGs: definition and how to add new expansions.
 - How to Application Space Exploration works
 - How Architecture Space Exploration works
 - How to save scheduling results
