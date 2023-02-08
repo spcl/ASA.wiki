@@ -8,18 +8,17 @@ A Canonical DAG respects the following constraints:
 - the time that it will take for a given node to compute, depends on the amount of data being read or produced. It will take one time unit per element being produced or read. A computational node can _stream_ the output element as soon as they are ready (without waiting for the completion of the entire task).
 - the DAG may have an arbitrary number of _buffer_ nodes. A buffer node will read the data from its input edge, and *once* all input elements have been stored, they are output $R$ times.
 
-
-By default, the frameworks map a library node to a DAG task, but this does not guarantee that the resulting DAG will be canonical, especially in the case of non-trivial operations. For this reason, we also offer a collection of expansions for DaCe library nodes whose expansions can be naturally converted to Canonical DAGs. We refer to them as "canonical expansions".
+In DaCe _library nodes_ represent computations that can be lowered into concrete implementation. For example, a Matrix-Matrix multiplication can be lowered into a set of independent Matrix-Vector multiplications.
+By default, the frameworks map a DaCe's library node to a DAG task, but this does not guarantee that the resulting DAG will be canonical, especially in the case of non-trivial operations. For this reason, we also offer a collection of expansions for DaCe library nodes whose expansions can be naturally converted to Canonical DAGs. We refer to them as _canonical expansions_.
 The canonical expansions can be fully lowered and fully inlined to analyze data movements by means of the SDFG representation (see also how this is exploited in the [Application Space Exploration](https://github.com/spcl/ASA/wiki/Application-Space-Exploration) phase).
 
 
+### Requirements for being a Canonical Expansion
 
-
-**Define: based on this , we introduce the concept of canonical lib node**
-- the expansions must be comprised only by a single state, in such a way it can be fully-inlined in the parent SDFG
-- by default, transient access nodes are considered as transient edges. If a buffer node is needed, this must be indicated explicitly (see the wiki)
-- for the sake of analyzability, data movements volumes must be fully defined at inlining time (i.e., not relying on symbolic expressions)
-- it must favor streamability (current streaming trasformations looks at map scopes)
+A library node expansion is considered to be canonical if:
+- the expansions consist only by a single SDFG state, in such a way it can be fully inlined in the parent SDFG;
+- for the sake of analyzability, data movements volumes must be fully defined at the inlining time (i.e., not relying on symbolic expressions)
+- whenever possible, it favor streamability (current streaming trasformations looks at map scopes)
 <!-- -  discuss the case when you need transients for multi-dimensional data like the gather or reduce -->
 
 
