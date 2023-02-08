@@ -12,6 +12,7 @@ Here we discuss more on the data movement analysis
 Once we have a Canonical SDFG we want to map into a Canonical DAG.
 One of things that we should consider here is whether or not we should insert buffer nodes.
 
+To be completed.
 <!--
 This is partially documented in dse/dse.py:is_buffer_node.
 
