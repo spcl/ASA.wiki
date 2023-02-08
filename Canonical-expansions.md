@@ -18,14 +18,13 @@ The canonical expansions can be fully lowered and fully inlined to analyze data 
 A library node expansion is considered to be canonical if:
 - the expansions consist only by a single SDFG state, in such a way it can be fully inlined in the parent SDFG;
 - for the sake of analyzability, data movements volumes must be fully defined at the inlining time (i.e., not relying on symbolic expressions)
-- whenever possible, it favor streamability (current streaming trasformations looks at map scopes)
+- whenever possible, it favors streamability (current streaming transformation looks at map scopes)
 <!-- -  discuss the case when you need transients for multi-dimensional data like the gather or reduce -->
 
 
-
-
 We distinguish between:
-- library nodes that can be directly lowered into canonical lib node
+- library nodes that can be directly lowered into canonical tasks by their own: this is the case if their own expansion already respects the requirements above. For example, certain element-wise operator in DaCeML (e.g., `Add`, `Sub`, ...) fall into this category.
+- library nodes that needs a canonical expansion: for example, Matrix-Vector multiplication
 - libray nodes that needs multiple lowering
 
 
