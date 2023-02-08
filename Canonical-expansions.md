@@ -36,7 +36,7 @@ of canonical nodes (or nodes that have canonical expansion). This is the case of
 
 TBD
 
-<---
+<--
 Good practices/things to mention:
 - have a test for any new canonical libnode expansion
 - test that DSE works with that
