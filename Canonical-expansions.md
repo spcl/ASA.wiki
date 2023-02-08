@@ -1,4 +1,4 @@
-To perform DSE, the application SDFG is converted into a _Canonical Directed Acylic Graph_ (Canonical DAG), that will be then
+To perform DSE, the application SDFG is converted into a _Canonical Directed Acyclic Graph_ (Canonical DAG), that will be then
 scheduled using the Streaming-Sched framework.
 
 
@@ -8,18 +8,9 @@ A Canonical DAG respects the following constraints:
 - the time that it will take for a given node to compute, depends on the amount of data being read or produced. It will take one time unit per element being produced or read. A computational node can _stream_ the output element as soon as they are ready (without waiting for the completion of the entire task).
 - the DAG may have an arbitrary number of _buffer_ nodes. A buffer node will read the data from its input edge, and *once* all input elements have been stored, they are output $R$ times.
 
-THe point is that we want to convert an application to a canonical DAG. For doing this we use 
-the multi-level and data-centric  SDFG intermediate representation. This would allow us:
-- to programmatically lower high-level operations (e.g., Matmuls) into their canonical representations;
-- enable data-access patterns analysis to detect which communications can be streamed or necessitate buffering nodes.
 
-
-<!-- Maybe mention here and then discuss more deeply in the wiki? -->
-
-
-This folder contains a collection of expansions for DaCe library nodes whose expansions can be naturally converted to Canonical Directed Acyclic Graphs (Canonical DAGs). For this reason we refer at them as "canonical expansions".
-
-The expansions can be fully lowered and fully inlined to analyze data movements by means of the SDFG representation.
+By default, the frameworks map a library node to a DAG task, but this does not guarantee that the resulting DAG will be canonical, especially in the case of non-trivial operations. For this reason, we also offer a collection of expansions for DaCe library nodes whose expansions can be naturally converted to Canonical DAGs. We refer to them as "canonical expansions".
+The canonical expansions can be fully lowered and fully inlined to analyze data movements by means of the SDFG representation (see also how this is exploited in the [Application Space Exploration](https://github.com/spcl/ASA/wiki/Application-Space-Exploration) phase).
 
 
 
