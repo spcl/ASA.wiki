@@ -36,11 +36,7 @@ of canonical nodes (or nodes that have canonical expansion). This is the case of
 
 TBD
 
-<--Good practices/things to mention:
-- have a test for any new canonical libnode expansion
-- test that DSE works with that
-- Convention on how to explicitely indicate buffernodes: _bn suffix 
-- for validation Maps must be sequential if accumulation is present-->
+<-- Good practices/things to mention: 1. have a test for any new canonical libnode expansion 2. test that DSE works with that 3. Convention on how to explicitely indicate buffernodes: _bn suffix 4. for validation Maps must be sequential if accumulation is present -->
 
 
 
