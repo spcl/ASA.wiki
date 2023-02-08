@@ -7,7 +7,14 @@ For the lowering into canonical representation, we use canonical expansions. Ple
 
 Here we discuss more on the data movement analysis
 
-## How buffer nodes are detected
+### How buffer nodes are detected
+
+Once we have a Canonical SDFG we want to map into a Canonical DAG.
+One of things that we should consider here is whether or not we should insert buffer nodes.
+
+<!--
+This is partially documented in dse/dse.py:is_buffer_node.
 
 - transients are assumed to be prone to streaming
 - non transients are checked for streambility
+-->
