@@ -15,6 +15,9 @@ The canonical expansions can be fully lowered and fully inlined to analyze data 
 
 ### Requirements for being a Canonical Expansion
 
+Canonical expansions are at the foundation of the ASA methodology and are used to map the user application to a canonical DAG that
+can be analyzed and scheduled.
+
 A library node expansion is considered to be canonical if:
 - the expansions consist only by a single SDFG state, in such a way it can be fully inlined in the parent SDFG;
 - for the sake of analyzability, data movements volumes must be fully defined at the inlining time (i.e., not relying on symbolic expressions)
@@ -23,62 +26,23 @@ A library node expansion is considered to be canonical if:
 
 
 We distinguish between:
-- library nodes that can be directly lowered into canonical tasks by their own: this is the case if their own expansion already respects the requirements above. For example, certain element-wise operator in DaCeML (e.g., `Add`, `Sub`, ...) fall into this category.
-- library nodes that needs a canonical expansion: for example, Matrix-Vector multiplication
-- libray nodes that needs multiple lowering
+- library nodes that can be directly lowered into canonical tasks by their own: this is the case if their own expansion already respects the requirements above. For example, certain element-wise operators in DaCeML (e.g., `Add`, `Sub`, ...) fall into this category.
+- library nodes that need a canonical expansion: for example, Matrix-Vector multiplication
+- library nodes that need multiple lowering, by means of _composite_ expansions: in this case the library node is  lowered in a collection
+of canonical nodes (or nodes that have canonical expansion). This is the case of Matrix-Matrix multiplication for which we offer expansions that implement it by using matrix-vector multiplication, outer product, etc. (see the expansions under `canonical_libnodes/`)
 
 
+### How to add a new canonical libnode or a canonical expansion
 
+TBD
 
-Canonical expansions are at the foundation of the ASA methodology, and are used to map the user application to a canonical DAG that
-can be analyzed and scheduled.
-
-The offered expansions are semantically correct, and can generate code (through DaCe) that validates if executed (see tests in the `tests/nodes` folder)
-
-
-<!--  TODO: point to the wiki fior additional details? -->
-
-### Good practices:
+<---
+Good practices/things to mention:
 - have a test for any new canonical libnode expansion
 - test that DSE works with that
-
-
-### Canonical Lib Node
-
-
-A canonical library node is a library node that can be mapped 1:1 to a canonical DAG node.
-
-This means that:
-- its expansion (lowering) can be fully inlined to analyze data movements
-- its fully inlined expanded SDFG will read the same amount of data from all its input edges
-    and produce the same amount of data to all output edges.
-
-
-Examples are: matrix-vector multiplication, outer product.
-<!-- Add a full example with figures: MV the lib node, its expansion, the corresponding canonical DAG -->
-
-
-### Composite canonical expansion
-
-Composite cannical expansions are for library node that are not canonical, but that can be "lowered" in a collection
-of canonical nodes.
-
-<!-- Add example MatMul -->
-
-<!-- Convention on how to explicitely indicate buffernodes: _bn suffix -->
-
-
-### How to create a canonical libnode expansion
-
-Mention that:
+- Convention on how to explicitely indicate buffernodes: _bn suffix 
 - for validation Maps must be sequential if accumulation is present
-- _bn for buffer_nodes
+-->
 
-### Content of this folder
 
-The expansions are organized in different subfolders:
 
-- `blas/`: expansions for BLAS numerical routines (e.g., matrix-vector and matrix-matrix multiplications)
-- `others`: other numerical routines (e.g., cholesky factorization, and matrix inversion)
-- `ml/`: expansions for Machine Learning operator (to be used with DaCeML generated programs)
-- `misc/`: utility expansions/library nodes that are used by other expansions (e.g., nodes for broadcasting/gathering data)
